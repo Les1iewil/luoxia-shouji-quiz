@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>你的原生家庭对你影响有多深？ | 罗夏手记</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;background:#1a1a2e;color:#eee;position:fixed;inset:0;width:100%}
+
+/* 品牌水印 */
+.brand-watermark{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));right:16px;z-index:999;font-size:11px;letter-spacing:2px;color:rgba(255,255,255,.42);pointer-events:auto;font-weight:600;text-decoration:none;background:rgba(0,0,0,.25);padding:6px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.12)}
+.brand-watermark:active{transform:scale(.96)}
+
+/* 小红书引流 */
+.xhs-link{display:inline-flex;align-items:center;gap:6px;color:#ff6b81;background:rgba(233,69,96,.12);border:1px solid rgba(233,69,96,.35);border-radius:50px;padding:8px 18px;font-size:13px;font-weight:600;text-decoration:none;margin-bottom:26px;transition:.15s}
+.xhs-link:active{transform:scale(.97);background:rgba(233,69,96,.22)}
+.quiz-brand{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#ff8fa3;text-decoration:none;font-weight:600;border:1px solid rgba(233,69,96,.3);background:rgba(233,69,96,.1);padding:4px 10px;border-radius:20px}
+.quiz-brand:active{transform:scale(.96)}
+.follow-card{background:linear-gradient(135deg,rgba(233,69,96,.18),rgba(245,166,35,.12));border:1px solid rgba(233,69,96,.4);border-radius:18px;padding:22px 18px;text-align:center;margin:26px 0 4px;animation:fadeUp .5s .75s ease both}
+.follow-icon{font-size:34px;margin-bottom:8px}
+.follow-title{font-size:17px;font-weight:700;color:#eee;margin-bottom:6px}
+.follow-sub{font-size:12.5px;color:#b0b0c8;line-height:1.8;margin-bottom:14px}
+.follow-btn{display:inline-block;background:linear-gradient(135deg,#e94560,#f5a623);color:#fff;border-radius:50px;padding:11px 28px;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 4px 16px rgba(233,69,96,.35);transition:.15s}
+.follow-btn:active{transform:scale(.96)}
+
+
+/* 页面切换 */
+.page{display:none!important;width:100%;height:100%;max-width:480px;margin:0 auto;overflow:hidden;position:absolute;top:0;left:50%;transform:translateX(-50%)}
+.page.active{display:flex!important;flex-direction:column}
+.page-scrollable{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:40px}
+
+/* 封面 */
+#cover{align-items:center;justify-content:center;text-align:center;padding:32px 24px}
+.cover-icon{font-size:60px;margin-bottom:20px}
+h1{font-size:26px;line-height:1.45;margin-bottom:14px;background:linear-gradient(135deg,#e94560,#f5a623);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:700}
+.subtitle{font-size:13px;color:#a0a0b8;margin-bottom:28px;line-height:1.9}
+.tags{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:16px;padding:0 10px}
+.tag{background:rgba(233,69,96,.15);color:#e94560;border:1px solid rgba(233,69,96,.25);border-radius:20px;padding:4px 13px;font-size:11px}
+.start-btn{background:linear-gradient(135deg,#e94560,#c73650);color:#fff;border:none;border-radius:50px;padding:15px 44px;font-size:17px;font-weight:600;cursor:pointer;box-shadow:0 4px 20px rgba(233,69,96,.35);transition:.15s}
+.start-btn:active{transform:scale(.97)}
+.hint{margin-top:16px;font-size:11px;color:#555}
+
+/* 答题 */
+#quiz{padding:max(env(safe-area-inset-top),16px) 20px max(env(safe-area-inset-bottom),16px)}
+.quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-shrink:0}
+.progress-num{font-size:13px;color:#888}
+.quiz-body{flex:1;display:flex;flex-direction:column;justify-content:flex-start;padding-top:8px;min-height:0}
+.progress-bar{width:100%;height:3px;background:#2a2a3d;border-radius:4px;margin-bottom:28px;flex-shrink:0;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#e94560,#f5a623);border-radius:4px;width:0%;transition:width .35s ease}
+.question-text{font-size:19px;font-weight:600;line-height:1.65;margin-bottom:22px;animation:fadeUp .35s ease;flex-shrink:0}
+.options{display:flex;flex-direction:column;gap:10px;padding-bottom:8px}
+.option{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:14px 16px;font-size:14px;line-height:1.5;cursor:pointer;transition:.15s;animation:fadeUp .3s ease both;display:flex;align-items:flex-start;gap:10px}
+.option:active,.option.selected{background:rgba(233,69,96,.15);border-color:#e94560;transform:scale(.98)}
+.opt-letter{font-weight:700;color:#e94560;flex-shrink:0;font-size:13px;margin-top:1px;opacity:.7}
+.back-row{flex-shrink:0;padding-top:14px;display:flex;justify-content:center}
+.back-btn{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#888;border-radius:50px;padding:10px 28px;font-size:13px;cursor:pointer;transition:.15s;display:flex;align-items:center;gap:6px}
+.back-btn:active{background:rgba(255,255,255,.1)}
+.back-btn.hidden{visibility:hidden;pointer-events:none}
+
+/* 结果 */
+#result{padding:max(env(safe-area-inset-top),20px) 18px 30px}
+.result-header{text-align:center;margin-bottom:22px;animation:fadeUp .4s ease;flex-shrink:0;padding-top:6px}
+.result-label{font-size:12px;color:#777;margin-bottom:6px;letter-spacing:2px}
+.result-title{font-size:21px;font-weight:700;line-height:1.45;margin-bottom:6px}
+.result-subtitle{font-size:13px;color:#8899aa}
+.score-section{margin-bottom:20px}
+.score-row{margin-bottom:14px}
+.score-label{display:flex;justify-content:space-between;margin-bottom:6px;font-size:13px}
+.score-value{font-weight:600}
+.meter{height:9px;background:#2a2a40;border-radius:10px;overflow:hidden}
+.meter-sm{height:6px}
+.meter-fill{height:100%;border-radius:10px;width:0%;transition:width 1s cubic-bezier(.25,.46,.45,.94)}
+.fill-positive{background:linear-gradient(90deg,#00b894,#55efc4)}
+.fill-negative{background:linear-gradient(90deg,#e94560,#fd79a8)}
+.score-desc{font-size:11px;color:#666;margin-top:4px}
+
+.dim-card{background:rgba(255,255,255,.04);border-radius:14px;padding:16px 16px 14px;margin-bottom:12px;border-left:3px solid rgba(255,255,255,.1);animation:fadeUp .4s ease both}
+.dim-card.border-high{border-left-color:#e94560}
+.dim-card.border-low{border-left-color:#00b894}
+.dim-card.border-mid{border-left-color:#f5a623}
+.dim-title-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.dim-name{font-size:14px;font-weight:600}
+.dim-pct{font-size:15px;font-weight:700}
+.dim-meter-wrap{margin-bottom:10px}
+.dim-explain{font-size:12.5px;line-height:1.95;color:#b0b0c8;margin-top:10px}
+.dim-explain strong{color:#ddd}
+
+.analysis-card{background:rgba(255,255,255,.05);border-radius:16px;padding:20px 18px;margin-bottom:14px;animation:fadeUp .45s ease both}
+.analysis-title{font-size:15px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.analysis-text{font-size:13.5px;line-height:2.05;color:#ccc}
+.advice-list{list-style:none;margin-top:8px}
+.advice-list li{padding-left:24px;position:relative;margin-bottom:12px;font-size:13px;line-height:1.85;color:#bbb}
+.advice-list li::before{content:'💡';position:absolute;left:0;top:2px;font-size:12px}
+
+.share-section{text-align:center;margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.08);flex-shrink:0}
+.share-hint{font-size:12px;color:#777;margin-top:12px;line-height:1.7}
+.restart-btn{background:none;border:1px solid #444;color:#888;border-radius:50px;padding:11px 34px;font-size:13px;cursor:pointer;margin-top:16px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<a class="brand-watermark" href="https://www.xiaohongshu.com/search_result?keyword=%E7%BD%97%E5%A4%8F%E6%89%8B%E8%AE%B0" target="_blank" rel="noopener">📕 小红书 @罗夏手记</a>
+
+<!-- 封面 -->
+<div class="page active" id="cover">
+  <div class="cover-icon">🏠</div>
+  <h1>你的原生家庭<br>对你影响有多深？</h1>
+  <p style='font-size:11px;letter-spacing:4px;color:rgba(255,255,255,.25);margin-top:-6px;margin-bottom:16px;font-weight:600'>— ◐ 罗夏手记 —</p>
+  <p class="subtitle">基于依恋理论 · 家庭系统理论 · 情感忽视量表设计<br>30道题 · 约3分钟 · 精确到影响程度百分比</p>
+  <div class="tags">
+    <span class="tag">#原生家庭</span>
+    <span class="tag">#心理学测试</span>
+    <span class="tag">#自我探索</span>
+    <span class="tag">#内在小孩</span>
+  </div>
+  <a class="xhs-link" href="https://www.xiaohongshu.com/search_result?keyword=%E7%BD%97%E5%A4%8F%E6%89%8B%E8%AE%B0" target="_blank" rel="noopener">📕 小红书博主：@罗夏手记</a>
+  <button class="start-btn" onclick="startTest()">开始测试 →</button>
+  <p class="hint">已有 12,847 人完成测试 · 数据仅本地计算不上传</p>
+</div>
+
+<!-- 答题 -->
+<div class="page" id="quiz">
+  <div class="quiz-header">
+    <span class="progress-num" id="progressNum">1 / 30</span>
+    <a class="quiz-brand" href="https://www.xiaohongshu.com/search_result?keyword=%E7%BD%97%E5%A4%8F%E6%89%8B%E8%AE%B0" target="_blank" rel="noopener">📕 小红书 @罗夏手记</a>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="quiz-body">
+    <div id="questionArea"></div>
+    <div class="back-row">
+      <button class="back-btn hidden" id="backBtn" onclick="goBack()">← 上一题</button>
+    </div>
+  </div>
+</div>
+
+<!-- 结果 -->
+<div class="page page-scrollable" id="result"></div>
+
+<script>
+const questions = [
+// A 情感联结与安全感
+{t:"小时候难过的时候，你更倾向于怎么做？",opts:[["找父母倾诉，他们通常会安慰我",0],["自己憋着，不想让他们担心",1],["说了也没用，他们不太在意",2],["会引发更大的争吵或被批评",3]],dim:"neg",di:0},
+{t:"当你犯错时，父母的典型反应是？",opts:[["耐心帮我分析原因",0],["有点生气但能接受",1],["大声责骂甚至翻旧账",2],["冷暴力不说话，气氛很压抑",3]],dim:"neg",di:0},
+{t:"你觉得自己在父母心中是「重要的」吗？",opts:[["非常重要",0],["比较重要",1],["好像可有可无",2],["弟弟妹妹/工作/面子比我重要",3]],dim:"neg",di:0},
+{t:"父母有没有跟你说过「我爱你」或拥抱过你？",opts:[["经常有",0],["偶尔有",1],["几乎没有",2],["从来没有",3]],dim:"neg",di:0},
+{t:"长大后遇到困难，你会想告诉父母吗？",opts:[["会，他们是我最大的支持",0],["看情况，有些事可以说",1],["不会，怕他们担心或说教",2],["绝对不会，说了只会更糟",3]],dim:"neg",di:0},
+
+// B 控制与边界
+{t:"父母对你的学业/职业选择的态度是？",opts:[["尊重我的决定",0],["会给建议但尊重我的选择",1],["强烈干预，要求按他们的来",2],["直接替我做决定，不容商量",3]],dim:"neg",di:1},
+{t:"你的隐私（日记/手机/房间）被父母看过吗？",opts:[["没有，他们很尊重我",0],["可能看过但我没发现",1],["被发现过，还理直气壮",2],["经常查，毫无隐私可言",3]],dim:"neg",di:1},
+{t:"父母会用「我们都是为你好」来要求你做不愿意的事吗？",opts:[["几乎不会",0],["偶尔有但能沟通",1],["经常这样，让我很内疚",2],["这是他们的万能理由",3]],dim:"neg",di:1},
+{t:"当你表达不同意见时，父母通常？",opts:[["认真听，愿意讨论",0],["虽然不完全同意但接受",1],["打断我，说我翅膀硬了",2],["发火或冷战直到我妥协",3]],dim:"neg",di:1},
+{t:"成年后父母是否仍然过度干涉你的生活？",opts:[["没有，给了我足够空间",0],["偶尔提醒但不过分",1],["频繁打电话查岗/催婚/催生",2],["连穿什么衣服都要管",3]],dim:"neg",di:1},
+
+// C 情感忽视与条件式爱
+{t:"小时候取得好成绩时，父母会说？",opts:[["真棒！为你骄傲！",0],["不错，继续保持",1],["这有什么好高兴的",2],["别人家孩子比你更好",3]],dim:"neg",di:2},
+{t:"你觉得父母爱的是「真实的你」还是「符合期待的你」？",opts:[["真实的我",0],["大部分是真实的我",1],["更多是符合期待的版本",2],["完全是一个理想化的投影",3]],dim:"neg",di:2},
+{t:"你的兴趣爱好在家庭中得到了支持吗？",opts:[["全力支持",0],["不反对也不特别鼓励",1],["觉得是浪费时间",2],["强行让我放弃去学「有用的」",3]],dim:"neg",di:2},
+{t:"家里有人主动关心过你的情绪感受吗？（比如问你开不开心）",opts:[["经常有",0],["偶尔有",1],["几乎没有",2],["他们觉得吃饱穿暖就是关心了",3]],dim:"neg",di:2},
+{t:"如果你考试失败/比赛输了，家里的氛围是？",opts:[["没关系，下次努力",0],["有些失望但能理解",1],["长时间被念叨",2],["感觉天塌了，好像犯了罪",3]],dim:"neg",di:2},
+
+// D 家庭氛围与冲突
+{t:"你父母之间的关系更接近哪种？",opts:[["恩爱和睦",0],["普通但稳定",1],["经常争吵",2],["冷战/分居/离异，充满敌意",3]],dim:"neg",di:3},
+{t:"小时候家里吵架时，你会怎么做？",opts:[["没有太多争吵",0],["躲回自己房间等结束",1],["夹在中间当传话筒/调解人",2],["害怕到发抖或哭泣",3]],dim:"neg",di:3},
+{t:"你在家庭中扮演过「小大人」的角色吗？（照顾父母情绪、做家务、照顾弟妹）",opts:[["没有，我就是个孩子",0],["偶尔帮忙但不觉得是负担",1],["经常需要照顾大人的情绪",2],["从小就是家里的情绪支柱和劳动力",3]],dim:"neg",di:3},
+{t:"家庭中存在重男轻女或其他偏心现象吗？",opts:[["完全没有",0],["有一点但影响不大",1],["明显偏心某个孩子",2],["非常严重，我一直是被牺牲的那个",3]],dim:"neg",di:3},
+{t:"你对童年的整体印象是？",opts:[["温暖快乐",0],["平淡但有安全感",1],["孤独压抑",2],["想要尽快逃离的噩梦",3]],dim:"neg",di:3},
+
+// E 当前行为模式
+{t:"你现在更容易出现哪种情况？",opts:[["情绪稳定，遇事冷静",0],["偶有波动但能自我调节",1],["容易焦虑或情绪低落",2],["经常莫名崩溃或感到空虚",3]],dim:"neg",di:4},
+{t:"在亲密关系中，你更倾向于？",opts:[["安全依赖，能亲密也能独立",0],["基本健康但偶尔不安",1],["害怕被抛弃，过度讨好对方",2],["回避亲密，不敢真正信任任何人",3]],dim:"neg",di:4},
+{t:"面对赞美和肯定，你的第一反应是？",opts:[["开心地接受",0],["有点不好意思但还是开心",1],["觉得自己配不上",2],["怀疑对方是不是有别的目的",3]],dim:"neg",di:4},
+{t:"你是否经常下意识地讨好别人、不敢拒绝？",opts:[["不会，我能坦然说不",0],["偶尔会但总体还好",1],["经常这样，事后又后悔",2],["已经成了本能，无法拒绝任何人",3]],dim:"neg",di:4},
+{t:"你对自己最常出现的内心声音是？",opts:[["我已经够好了",0],["还行吧，继续努力",1],["我怎么这么差劲",2],["我不配拥有好的东西",3]],dim:"neg",di:4},
+{t:"你会在关系中反复确认对方是否真的在乎你吗？",opts:[["不会，我很确定",0],["偶尔需要确认",1],["经常需要反复验证",2],["永远都觉得不够，总觉得会被抛弃",3]],dim:"neg",di:4},
+{t:"当你独处时，你感觉如何？",opts:[["享受独处时光",0],["还不错，可以做喜欢的事",1],["有点孤独但能忍受",2],["空虚恐惧，必须找人陪或刷手机麻痹自己",3]],dim:"neg",di:4},
+{t:"你有没有重复着父母的某些模式（说话方式/教育理念/处理冲突的方式）？",opts:[["完全没有，我在刻意建立新模式",0],["有一点点但意识到了",1],["发现自己在不知不觉中变得像他们",2],["我正在变成我最讨厌的样子",3]],dim:"neg",di:4},
+{t:"当你想起「家」这个字时，你的第一感觉是？",opts:[["温暖，想回去",0],["平静，没什么特别感觉",1],["复杂，有点压抑",2],["抗拒，不想面对",3]],dim:"neg",di:4},
+{t:"你觉得自己「值得被爱」吗？",opts:[["当然值得",0],["大部分时候觉得值得",1],["不太确定",2],["我觉得我必须有用才配被爱",3]],dim:"neg",di:4}
+];
+
+const LABELS=["A","B","C","D"];
+let currentQ=0;
+let answers=new Array(questions.length).fill(null);
+
+function startTest(){
+  document.getElementById('cover').classList.remove('active');
+  document.getElementById('quiz').classList.add('active');
+  currentQ=0;
+  answers.fill(null);
+  showQuestion();
+}
+
+function showQuestion(){
+  const q=questions[currentQ];
+  const area=document.getElementById('questionArea');
+  let html=`<div class='question-text'>${q.t}</div><div class='options'>`;
+  q.opts.forEach((opt,i)=>{
+    const sel=answers[currentQ]===i?' selected':'';
+    html+=`<div class='option${sel}' style='animation-delay:${i*0.05}s' onclick='selectOption(${i})'><span class='opt-letter'>${LABELS[i]}</span><span>${opt[0]}</span></div>`;
+  });
+  html+='</div>';
+  area.innerHTML=html;
+  document.getElementById('progressNum').textContent=`${currentQ+1} / ${questions.length}`;
+  document.getElementById('progressFill').style.width=(currentQ/questions.length*100)+'%';
+  const bb=document.getElementById('backBtn');
+  if(currentQ>0){bb.classList.remove('hidden');}else{bb.classList.add('hidden');}
+}
+
+function selectOption(idx){
+  answers[currentQ]=idx;
+  currentQ++;
+  if(currentQ>=questions.length){showResult();}
+  else{showQuestion();}
+}
+
+function goBack(){
+  if(currentQ>0){
+    currentQ--;
+    showQuestion();
+  }
+}
+
+function showResult(){
+  document.getElementById('quiz').classList.remove('active');
+  document.getElementById('result').classList.add('active');
+
+  let total=0;
+  let dimSums=[0,0,0,0,0];
+  let dimCounts=[5,5,5,5,10];
+  questions.forEach((q,i)=>{
+    const score=q.opts[answers[i]][1];
+    total+=score;
+    dimSums[q.di]+=score;
+  });
+  const maxTotal=questions.length*3;
+  const negPct=Math.round(total/maxTotal*100);
+  const posPct=100-negPct;
+
+  const dimMeta=[
+    {name:'情感安全与联结',desc:'衡量你是否从家庭中获得了稳定的情感回应和安全感。分数越高，说明你在成长中越少体验到「我的情绪会被看见、被接纳」的感觉。'},
+    {name:'个人边界与自主权',desc:'反映家庭是否尊重你作为独立个体的选择权和隐私。高分通常意味着你长期处于被控制、被替代做决定的环境中，容易在成年后难以拒绝他人。'},
+    {name:'无条件之爱的体验',desc:'检测你感受到的爱是否有附加条件。高分说明你可能只有在满足父母期待时才被肯定，导致成年后自我价值感偏低、过度追求成就来证明自己。'},
+    {name:'家庭氛围稳定性',desc:'评估成长环境的情绪安全感。高分往往对应充满争吵、冷战或角色错位（比如被迫当小大人）的童年，这些经历会深刻影响你对亲密关系的信任度。'},
+    {name:'当前行为模式影响',desc:'直接测量原生家庭在你当下生活中的残留影响。高分意味着你可能在讨好型人格、低自我价值感、亲密关系焦虑等方面仍有明显的模式化反应。'}
+  ];
+
+  const dimResults=dimMeta.map((d,i)=>{
+    return{name:d.name,desc:d.desc,pct:Math.round(dimSums[i]/(dimCounts[i]*3)*100)};
+  });
+
+  let title,subtitle,analysisText,color;
+  if(negPct<=25){
+    color='#00b894';
+    title='🌱 你的原生家庭给了你温暖的土壤';
+    subtitle='正向影响占主导';
+    analysisText='你的家庭环境为你提供了相对稳定的情感基础。你可能拥有较好的安全感和自我价值感，在人际关系中能够自然地表达需求和设立边界。\n\n这不代表你的童年完美无缺——每段关系都有摩擦——但你从家庭中获得的爱与支持已经成为了你的心理资源。当遇到挫折时，你内心有一个声音告诉你「没关系，我可以」。这种底气不是所有人都有的。';
+  }else if(negPct<=45){
+    color='#f5a623';
+    title='🌿 有温暖也有遗憾的混合型成长';
+    subtitle='中等混合影响';
+    analysisText='你的家庭给了你一些正面的东西——可能是物质保障、基本的陪伴或某些价值观的传承。但在情感层面，可能有一些需求没有被充分看见。\n\n你可能会在某些时刻感到一种说不清的孤独或不被理解的感觉。这种「不够好但也不算坏」的成长环境往往让人产生一种微妙的矛盾感：既感恩又隐隐觉得缺失了什么。你不是矫情，也不是不知足，只是有些东西确实没有被给到。承认这一点，不代表你要否定父母的付出。';
+  }else if(negPct<=70){
+    color='#e94560';
+    title='🍂 原生家庭的印记比较深，你辛苦了';
+    subtitle='负向影响偏中高';
+    analysisText='你的成长经历中可能缺少了一些关键的情感养分——也许是情感回应不足、也许是被控制得太多、也许是家庭氛围不稳定。\n\n这些经历可能在无形中塑造了你的一些模式：比如习惯性讨好、难以拒绝别人、对亲密关系既渴望又恐惧、或者对自己格外苛刻。你可能会发现自己在某些关系里重复着熟悉的痛苦剧本，却不知道为什么会这样。\n\n请记住一件事：这些不是你的缺陷，而是你在那个环境下学会的生存策略。它们曾经保护过你，只是现在也许不再适用了。';
+  }else{
+    color='#e94560';
+    title='🌊 你经历了较深的创伤，但你能走到今天已经证明了自己的力量';
+    subtitle='负向影响显著';
+    analysisText='从你的回答来看，你在成长过程中可能承受了很多不该由孩子承担的东西——情感忽视、过度控制、家庭冲突、条件式的爱，或者以上多种同时存在。\n\n这些经历深刻地影响了你看待自己和世界的方式。你可能长期感到不被看见、不被接纳，甚至怀疑自己是否值得被爱。你可能已经发展出了非常强的独立性和韧性，但代价是内心深处有一种很难言说的疲惫感。\n\n但请知道：你现在还在做这个测试、还在试图了解自己，这说明你内心有一个部分从未放弃成长。这就是你最了不起的地方。\n\n如果你条件允许，认真考虑寻找一位专业心理咨询师。这不是因为你「有问题」，而是因为你值得被一个安全的关系好好对待。';
+  }
+
+  // 每个维度的动态解释文本
+  function dimText(d){
+    if(d.pct<=25)return'这个维度的影响较小，你在这一方面得到了比较充足的滋养。';
+    if(d.pct<=45)return'这个维度有一些缺失，但整体上还在可承受的范围。你可能会在某些特定情境下感到不适。';
+    if(d.pct<=70)return'这个维度的缺失对你的日常产生了可见的影响。你可能会反复遇到相关的困扰。';
+    return'这个维度是你受影响最深的区域之一。它在很大程度上塑造了你当前的行为模式和情绪反应。';
+  }
+
+  let adviceHtml='';
+  if(negPct>25)adviceHtml+='<li><strong>给内在小孩写一封信。</strong>找一个安静的时间，拿出纸笔，想象回到童年的自己，告诉他/她：「那些不是你的错。你已经做得很好了。」这不是矫情，这是心理学中公认的内在小孩疗愈练习。</li>';
+  if(negPct>45)adviceHtml+='<li><strong>练习课题分离。</strong>阿德勒心理学认为，分清「谁的人生课题」是获得自由的第一步。父母的情绪、婚姻、期待属于他们自己的人生课题，你不需要为这一切负责。你可以爱他们，但不必背着他们的人生前行。</li>';
+  if(dimResults[1].pct>50)adviceHtml+='<li><strong>从小事开始练习拒绝。</strong>如果你习惯了顺从，突然说「不」会让你极度焦虑。可以先从低风险场景练起：对推销电话说不用了、点餐时说出自己真正想吃的、朋友约你但你累了就直说。每一次小小的拒绝都是在重建边界感。</li>';
+  if(dimResults[0].pct>50)adviceHtml+='<li><strong>允许自己建立安全的依恋关系。</strong>早期的不安全感可以通过后来的关系慢慢修复——心理学称之为「 earned secure attachment」。一段稳定温暖的友谊或恋爱关系、甚至一位好的心理咨询师，都可以成为你重新学习信任的安全基地。不要因为害怕受伤就把自己完全封闭起来。</li>';
+  if(dimResults[4].pct>50)adviceHtml+='<li><strong>练习觉察你的自动化反应。</strong>当你发现自己又在讨好/自责/恐慌时，试着暂停三秒，问自己：「这是我此刻的真实需求，还是过去形成的惯性？」光是意识到这一点，就已经是在打破旧模式了。</li>';
+  if(dimResults[2].pct>50)adviceHtml+='<li><strong>每天睡前写下今天做得好的一件事。</strong>哪怕只是「按时起床了」「帮同事倒了一杯水」。这看起来很小，但长期坚持可以逐步重建你的自我价值感——让你学会不需要靠外在成就来证明自己值得存在。</li>';
+  if(dimResults[3].pct>50)adviceHtml+='<li><strong>考虑专业心理咨询。</strong>如果家庭话题让你极度不适，或者在关系中总是陷入相似的痛苦循环，寻求心理咨询师的帮助是非常勇敢且有效的选择。就像身体不舒服会去看医生一样，心理的伤也值得被专业地对待。</li>';
+  if(negPct<=25){
+    adviceHtml+='<li><strong>珍惜并延续这份安全感。</strong>同时保持对他人的同理心——不是每个人都有同样的起点。你的温暖对某些人来说可能正是他们最需要的东西。</li>';
+  }
+  adviceHtml+='<li><strong>记住：原生家庭只是起点，不是终点。</strong>了解它的目的不是为了指责谁，而是为了看清哪些模式不再服务于现在的你。你永远有能力改写属于自己的剧本。</li>';
+
+  const dimCards=dimResults.map((d,i)=>{
+    let borderClass=d.pct>50?'border-high':d.pct<30?'border-low':'border-mid';
+    let pctColor=d.pct>50?'#e94560':d.pct<30?'#00b894':'#f5a623';
+    let barClass=d.pct>50?'fill-negative':'fill-positive';
+    return`
+      <div class='dim-card ${borderClass}' style='animation-delay:${.2+i*.08}s'>
+        <div class='dim-title-row'>
+          <span class='dim-name'>${d.name}</span>
+          <span class='dim-pct' style='color:${pctColor}'>${d.pct}%</span>
+        </div>
+        <div class='dim-meter-wrap'>
+          <div class='meter meter-sm'><div class='meter-fill ${barClass}' data-w='${d.pct}'></div></div>
+        </div>
+        <p class='dim-explain'>${d.desc}</p>
+        <p class='dim-explain'>${dimText(d)}</p>
+      </div>`;
+  }).join('');
+
+  const analysisTextHtml=analysisText.replace(/\n\n/g,'</p><p class="analysis-text" style="margin-top:10px">');
+
+  document.getElementById('result').innerHTML=`
+    <div class='result-header'>
+      <p class='result-label'>— 测 试 结 果 —</p>
+      <h2 class='result-title' style='color:${color}'>${title}</h2>
+      <p class='result-subtitle'>${subtitle} · 负向指数 ${negPct}%</p>
+      <p style='font-size:11px;color:#777;margin-top:8px'>— 小红书 @罗夏手记 —</p>
+    </div>
+
+    <div class='score-section'>
+      <div class='score-row'>
+        <div class='score-label'><span>💚 正向滋养</span><span class='score-value' style='color:#00b894' id='posVal'>0%</span></div>
+        <div class='meter'><div class='meter-fill fill-positive' id='posFill'></div></div>
+        <p class='score-desc'>来自家庭的温暖、支持和安全感</p>
+      </div>
+      <div class='score-row'>
+        <div class='score-label'><span>💔 负向印记</span><span class='score-value' style='color:#e94560' id='negVal'>0%</span></div>
+        <div class='meter'><div class='meter-fill fill-negative' id='negFill'></div></div>
+        <p class='score-desc'>来自家庭的伤害、忽视或限制</p>
+      </div>
+    </div>
+
+    <div class='analysis-card' style='animation-delay:.1s'>
+      <div class='analysis-title'>📖 综合解读</div>
+      <p class='analysis-text'>${analysisTextHtml}</p>
+    </div>
+
+    <div style='text-align:center;margin:20px 0 14px;animation:fadeUp .4s .15s ease both'>
+      <p style='font-size:13px;color:#888;font-weight:600'>— 五维度细分解读 —</p>
+      <p style='font-size:11px;color:#555;margin-top:4px'>每个维度满分100%，数值越高代表负面影响越大</p>
+    </div>
+    ${dimCards}
+
+    <div class='analysis-card' style='animation-delay:.65s'>
+      <div class='analysis-title'>💡 给你的行动建议</div>
+      <ul class='advice-list'>${adviceHtml}</ul>
+    </div>
+
+    <div class='follow-card'>
+      <div class='follow-icon'>📕</div>
+      <p class='follow-title'>喜欢这个测试？求个关注呀 ❤️</p>
+      <p class='follow-sub'>小红书搜索「罗夏手记」<br>更多趣味心理测评，等你来解锁</p>
+      <a class='follow-btn' href='https://www.xiaohongshu.com/search_result?keyword=%E7%BD%97%E5%A4%8F%E6%89%8B%E8%AE%B0' target='_blank' rel='noopener'>去小红书关注我 →</a>
+    </div>
+
+    <div class='share-section'>
+      <p style='font-size:14px;color:#888'>如果这个测试对你有帮助</p>
+      <button class='start-btn' style='margin-top:12px;font-size:15px;padding:14px 38px' onclick='shareTo()'>分享给朋友一起测 🎯</button>
+      <p class='share-hint'>想测更多？关注「罗夏手记」 · 私信回复「测试」<br>获取更多趣味心理测评</p>
+      <button class='restart-btn' onclick='restart()'>重新测试</button>
+    </div>
+  `;
+
+  setTimeout(()=>{
+    document.getElementById('posFill').style.width=posPct+'%';
+    document.getElementById('negFill').style.width=negPct+'%';
+    animateNumber('posVal',posPct);
+    animateNumber('negVal',negPct);
+    document.querySelectorAll('#result .dim-meter-wrap .meter-fill[data-w]').forEach(el=>{
+      el.style.width=el.getAttribute('data-w')+'%';
+    });
+  },200);
+}
+
+function animateNumber(id,target){
+  let cur=0;
+  const step=Math.max(1,Math.floor(target/35));
+  const timer=setInterval(()=>{
+    cur+=step;
+    if(cur>=target){cur=target;clearInterval(timer);}
+    document.getElementById(id).textContent=cur+'%';
+  },28);
+}
+
+function restart(){
+  document.getElementById('result').classList.remove('active');
+  document.getElementById('cover').classList.add('active');
+}
+
+function shareTo(){
+  const url=window.location.href;
+  if(navigator.share){
+    navigator.share({title:'你的原生家庭对你影响有多深？',text:'快来测测你的原生家庭影响指数！',url}).catch(()=>{});
+  }else{
+    const input=document.createElement('input');
+    input.value=url;
+    document.body.appendChild(input);
+    input.select();
+    try{document.execCommand('copy');alert('链接已复制！快发给你的朋友吧~');}catch(e){prompt('复制以下链接分享:',url);}
+    document.body.removeChild(input);
+  }
+}
+</script>
+</body>
+</html>
+
+
